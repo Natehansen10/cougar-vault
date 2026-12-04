@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cougar Vault · BYU Basketball 1995–2026</title>
+<meta name="theme-color" content="#102457">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#040C19; --bg2:#081631; --card:#0C1D3B; --card2:#112750; --line:rgba(160,190,235,.12); --line2:rgba(160,190,235,.22);
@@ -201,6 +202,152 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .otd{display:flex;gap:14px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--line);margin-top:10px;cursor:pointer;transition:.15s}
 .otd:hover{border-color:var(--line2);background:rgba(255,255,255,.03)}
 .otd .yr{font:800 26px var(--display);color:var(--sky);width:62px}
+
+/* =========================================================
+   MARRIOTT CENTER THEME (Dec 2026)
+   The page is the floor: generated maple boards, navy paint,
+   white lines. Dark "painted" surfaces re-scope the tokens.
+   ========================================================= */
+:root{
+  --paint:#17306D; --paint2:#1C3A80; --paint3:#22448F; --paintDeep:#102457;
+  --maple:#DDBE8E;
+  --ink:#0F2458; --mute:#3B4A6B; --dim:#5A6884; --line:rgba(15,36,88,.16); --line2:rgba(15,36,88,.3);
+  --sky:#1B47A8; --royal:#1B47A8; --gold:#8A5F00; --goldFill:#F5C451;
+  --win:#0E7F4F; --loss:#B8322B; --field:rgba(255,251,243,.72);
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --sh1:0 1px 1px rgba(74,44,12,.10),0 2px 2px rgba(74,44,12,.08),0 4px 4px rgba(74,44,12,.07),0 8px 8px rgba(74,44,12,.06),0 16px 16px rgba(74,44,12,.05);
+  --sh2:0 1px 1px rgba(74,44,12,.10),0 3px 3px rgba(74,44,12,.08),0 8px 8px rgba(74,44,12,.08),0 16px 16px rgba(74,44,12,.07),0 32px 32px rgba(74,44,12,.06);
+  --serif:'Zilla Slab',Rockwell,Georgia,serif;
+}
+/* Dark painted surfaces: light-on-navy tokens */
+.top,.card,.pcard,.phero,.tw,.modal,.sugg,#tip,.hl .side,.arc-tile,.sb,.mc-table,.toastd{
+  --ink:#F4F7FC; --mute:#AFC0DE; --dim:#7F93B8; --line:rgba(190,210,245,.14); --line2:rgba(190,210,245,.28);
+  --sky:#8CC0FF; --royal:#2F63C8; --gold:#F5C451; --win:#46E0A0; --loss:#FF8A80; --field:#0E2252;
+  color:var(--ink);
+}
+body{background-color:var(--maple);
+  background-image:var(--woodimg,repeating-linear-gradient(180deg,#D9B987 0 11px,#D2B07C 11px 12px));
+  background-size:1200px 720px;background-attachment:scroll}
+/* arena light falling on the floor, plus a warm vignette */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(70% 45% at 50% -5%,rgba(255,249,236,.42),transparent 70%),
+             radial-gradient(140% 100% at 50% 40%,transparent 55%,rgba(70,40,10,.30) 100%)}
+main,.foot{position:relative;z-index:1}
+/* top bar = the navy sideline band */
+.top{background:rgba(16,36,87,.94);backdrop-filter:blur(14px) saturate(140%);border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -2px 0 rgba(255,255,255,.55) inset,var(--sh1)}
+.nav a{transition:color .2s var(--ease),background .2s var(--ease)}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a.on{background:#fff;color:var(--paintDeep)}
+.nav a.arc.on{background:var(--goldFill);color:#2A1E00}
+.sbtn{background:rgba(255,255,255,.06)}
+.xp{background:rgba(255,255,255,.07)}
+.xp .lv{background:var(--goldFill)}
+.xp .bar i{background:var(--goldFill)}
+/* type on wood */
+h1,h2,h3{color:var(--ink)}
+.eyebrow{color:var(--sky);letter-spacing:.22em}
+.sub{color:var(--mute)}
+.foot{border-top:1px solid var(--line);color:var(--mute);background:rgba(255,250,240,.25)}
+/* painted cards: dark mode with depth (raised = lighter), warm layered shadows on wood */
+.card{background:linear-gradient(180deg,var(--paint2),var(--paint));border:1px solid rgba(8,22,58,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--sh1)}
+.card.hov{transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease)}
+.card.hov:hover{transform:translateY(-3px);background:linear-gradient(180deg,var(--paint3),var(--paint2));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),var(--sh2);border-color:rgba(8,22,58,.55)}
+.pcard{background:linear-gradient(160deg,var(--paint3),var(--paint) 62%);border:1px solid rgba(8,22,58,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(8,22,58,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--sh2)}
+.pcard.gold{background:linear-gradient(160deg,#5a4614,#241b07 62%);border-color:rgba(60,40,0,.6)}
+.pcard .rk{color:var(--goldFill)}
+.phero{background:linear-gradient(120deg,var(--paintDeep),var(--paint2) 65%,#2453AE);border:1px solid rgba(8,22,58,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),var(--sh2)}
+.phero .kv div{color:#BFD0EE}
+.hl .side{background:linear-gradient(160deg,var(--paint2),var(--paint));border-color:rgba(8,22,58,.55);box-shadow:var(--sh1)}
+.hl .vsx{color:var(--paintDeep)}
+.sb{background:var(--paintDeep);border-color:rgba(8,22,58,.6);box-shadow:var(--sh1)}
+.arc-tile{background:linear-gradient(150deg,var(--paint2),var(--paintDeep))!important;border:1px solid rgba(8,22,58,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--sh1);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.arc-tile:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--sh2)}
+.arc-tile:nth-child(2){background:linear-gradient(150deg,#21468F,#13295E)!important}
+.arc-tile:nth-child(3){background:linear-gradient(150deg,#1A3775,#0E2150)!important}
+.arc-tile:nth-child(4){background:linear-gradient(150deg,#2A4E9C,#152D66)!important}
+.arc-tile .ic{color:var(--goldFill)}
+/* tables painted navy */
+.tw{background:var(--paint);border:1px solid rgba(8,22,58,.55);box-shadow:var(--sh1)}
+th{background:var(--paintDeep);color:var(--mute)}
+tbody tr:hover{background:rgba(140,192,255,.08)}
+/* buttons + chips (adapt to wood or paint via tokens) */
+.btn{border:1px solid var(--line2);background:rgba(255,255,255,.18);color:var(--ink);transition:transform .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{background:rgba(255,255,255,.34)}
+.btn:active{transform:scale(.97)}
+.card .btn,.modal .btn,.phero .btn,.hl .btn,.sb .btn{background:rgba(255,255,255,.06)}
+.card .btn:hover,.modal .btn:hover,.phero .btn:hover{background:rgba(255,255,255,.12)}
+.btn.pri{background:var(--paint);color:#fff;border-color:transparent;box-shadow:var(--sh1)}
+.btn.pri:hover{background:var(--paint3)}
+.btn.gold{background:var(--goldFill);color:#2A1E00;border-color:transparent;box-shadow:var(--sh1)}
+.chip{background:rgba(255,255,255,.22);border-color:var(--line2);color:var(--ink)}
+.card .chip,.modal .chip{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--mute)}
+.chip.on,.card .chip.on,.modal .chip.on{background:var(--paint);color:#fff;border-color:transparent}
+.card .chip.on,.modal .chip.on{background:#fff;color:var(--paintDeep)}
+.badge.ncaa{background:var(--goldFill);color:#2A1E00;border-color:transparent}
+.badge.nit{background:rgba(255,255,255,.3);color:var(--ink);border-color:var(--line2)}
+.card .badge.nit,.modal .badge.nit{background:rgba(201,211,227,.1);color:#C9D3E3;border-color:rgba(201,211,227,.3)}
+.badge.none{background:rgba(255,255,255,.2);color:var(--mute);border-color:var(--line)}
+.link{color:var(--sky)}
+/* season strip on wood */
+.strip{scrollbar-color:rgba(15,36,88,.3) transparent}
+.strip::-webkit-scrollbar-thumb{background:rgba(15,36,88,.25)}
+.strip a{border-color:var(--line2);background:rgba(255,255,255,.2);color:var(--ink);transition:background .2s var(--ease),transform .2s var(--ease)}
+.strip a:hover{background:rgba(255,255,255,.4);border-color:var(--line2)}
+.strip a.on{background:var(--paint);color:#fff;box-shadow:var(--sh1)}
+/* inputs */
+input[type=text],input[type=search],select{background:var(--field);color:var(--ink);border-color:var(--line2)}
+input:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(27,71,168,.2)}
+.modal input:focus,.card input:focus{box-shadow:0 0 0 3px rgba(140,192,255,.22)}
+input[type=range]{accent-color:var(--goldFill)}
+/* overlays: sheets are the lightest surface */
+.ov{background:rgba(24,14,4,.55)}
+.modal{background:linear-gradient(180deg,#203F84,#18336F);border-color:rgba(190,210,245,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 80px rgba(20,10,0,.5)}
+#tip{background:#24468F;border-color:rgba(190,210,245,.25);box-shadow:var(--sh2)}
+.sugg{background:#21428A}
+.toast{background:var(--goldFill)}
+.res.W{background:rgba(14,127,79,.16)}.res.L{background:rgba(184,50,43,.14)}
+.card .res.W,.modal .res.W{background:rgba(70,224,160,.15)}.card .res.L,.modal .res.L{background:rgba(255,138,128,.15)}
+.legend{color:var(--mute)}
+.fact-ic{background:rgba(140,192,255,.12)!important}
+/* designed focus ring */
+:focus-visible{outline:2px solid var(--goldFill);outline-offset:3px;border-radius:10px}
+.fade{animation:fadeup .6s var(--ease) both}
+
+/* ---------- HOME: the Marriott Center court ---------- */
+.mc-hero{position:relative}
+.mc-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:end}
+.mc-head h1{color:var(--paint);mix-blend-mode:multiply;font-size:clamp(44px,6.4vw,86px);line-height:.92;margin-top:12px}
+.mc-head .sub{margin:0;color:var(--mute);font-size:15.5px}
+.mc-court{position:relative;margin-top:30px;border-radius:4px;isolation:isolate}
+.mc-court svg{display:block;width:100%;height:auto;overflow:visible}
+.mc-court .paint{fill:var(--paint);opacity:.94}
+.mc-court .ln{fill:none;stroke:#FBFAF6;stroke-width:2.2;opacity:.96}
+.mc-court .wf{fill:#FBFAF6;opacity:.96}
+.mc-court .bl{font:700 34px var(--serif);letter-spacing:6px;fill:#FBFAF6}
+.mc-court .mw{font:700 30px 'Playfair Display',Georgia,serif;fill:var(--paint);opacity:.9}
+.mc-court .mw2{font:600 6.6px var(--body);letter-spacing:3.2px;fill:var(--paint);opacity:.9}
+.mc-court .xii{font:700 40px var(--serif);fill:none;stroke:#FBFAF6;stroke-width:1.7;letter-spacing:-1px}
+.mc-court .center{cursor:pointer;transition:filter .3s var(--ease)}
+.mc-court .center:hover{filter:brightness(1.25)}
+.mc-court .refl{opacity:.2;mix-blend-mode:screen;transition:transform 1.2s var(--ease)}
+.mc-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity .5s var(--ease);
+  background:radial-gradient(38% 46% at var(--mx,50%) var(--my,40%),rgba(255,255,255,.75),transparent 70%)}
+.mc-court:hover .mc-glare{opacity:1}
+.mc-table{position:relative;z-index:2;margin:-26px 5% 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#1A3676,#112860);border:1px solid rgba(8,22,58,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--sh2)}
+.mc-table .stat{padding:16px 18px 15px;border-left:1px solid var(--line)}
+.mc-table .stat:first-child{border-left:0}
+.mc-table .stat .v{font-size:36px}
+.mc-cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--mute);font-size:12px}
+.mc-cap b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.mc-head{grid-template-columns:1fr;gap:14px}.mc-table{grid-template-columns:repeat(2,1fr);margin:14px 0 0}.mc-table .stat{border-left:0;border-top:1px solid var(--line)}.mc-table .stat:nth-child(-n+2){border-top:0}.mc-table .stat:nth-child(even){border-left:1px solid var(--line)}.mc-table .stat:last-child{grid-column:1/-1;border-left:0}}
+@media(max-width:620px){.mc-head h1{font-size:46px}.mc-table .stat .v{font-size:28px}.mc-cap span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.mc-glare{display:none}}
+
+.clue{background:rgba(255,250,240,.38);border-color:var(--line2)}
+.clue.locked{background:rgba(255,250,240,.16)}
+.card .clue,.modal .clue{background:rgba(255,255,255,.04);border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -223,7 +370,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   <a class="xp" id="xp" href="#/arcade" title="Fan level"></a>
 </div></header>
 <main id="app"></main>
-<div class="foot">Cougar Vault · Data: BYU men's basketball 1995–96 through 2025–26 (from the BYU Basketball Explorer database). Box scores: PTS/REB/AST complete from 1999–00, minutes from 2003–04. Fan project, not affiliated with BYU.</div>
+<div class="foot">Cougar Vault · Data: BYU men's basketball 1995–96 through 2025–26 (from the BYU Basketball Explorer database). Box scores: PTS/REB/AST complete from 1999–00, minutes from 2003–04. Court artwork recreated from photos of the current Marriott Center floor. Fan project, not affiliated with BYU, Marriott or the Big 12.</div>
 <div id="tip"></div>
 <canvas id="confetti"></canvas>
 <script>
@@ -481,7 +628,7 @@ document.addEventListener('keydown', e => { if ((e.key === '/' || (e.key === 'k'
 
 /* ---------- pages ---------- */
 const app = $('#app');
-function fact(icon, big, text, href) { return `<div class="card hov fade" ${href ? `data-href="${href}" style="cursor:pointer"` : ''}><div style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(90,169,255,.1);color:var(--sky)">${ic(icon, 21)}</div><div class="disp" style="font-size:30px;font-weight:800;margin:8px 0 4px">${big}</div><div class="muted">${text}</div></div>`; }
+function fact(icon, big, text, href) { return `<div class="card hov fade" ${href ? `data-href="${href}" style="cursor:pointer"` : ''}><div style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--sky)" class="fact-ic">${ic(icon, 21)}</div><div class="disp" style="font-size:30px;font-weight:800;margin:8px 0 4px">${big}</div><div class="muted">${text}</div></div>`; }
 
 function pageHome() {
   const ncaa = SEASONS.filter(s => s.tourney === 'ncaa').length;
@@ -499,19 +646,21 @@ function pageHome() {
   let otd = GAMES.filter(g => g.date.slice(5) === md), otdLabel = 'On this day';
   if (!otd.length) { for (let d = 1; d < 6 && !otd.length; d++) { const t = new Date(today); t.setDate(t.getDate() + d); const m2 = `${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; otd = GAMES.filter(g => g.date.slice(5) === m2); otdLabel = 'Coming up on ' + t.toLocaleDateString('en-US', {month: 'long', day: 'numeric'}); } }
   app.innerHTML = `
-  <section class="hero fade">
-    <svg class="court" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="3"><rect x="20" y="20" width="1160" height="460"/><line x1="600" y1="20" x2="600" y2="480"/><circle cx="600" cy="250" r="80"/><rect x="20" y="170" width="190" height="160"/><path d="M210 190a60 60 0 0 1 0 120"/><path d="M20 50h70a240 240 0 0 1 0 400H20"/><rect x="990" y="170" width="190" height="160"/><path d="M990 190a60 60 0 0 0 0 120"/><path d="M1180 50h-70a240 240 0 0 0 0 400h70"/></g></svg>
-    <div class="eyebrow" style="color:#BFD8FF">BYU Men's Basketball · 31 seasons</div>
-    <h1 style="margin-top:12px">Every game.<br>Every Cougar.</h1>
-    <p class="sub" style="margin-top:14px">${GAMES.length.toLocaleString()} games and ${PL.length} players, from Roger Reid to Kevin Young. Click into any game, any season, any player. Then go prove you're a real fan in the Arcade.</p>
-    <div class="row" style="margin-top:22px"><a class="btn gold" href="#/arcade/who">▶ Play Who's That Cougar?</a><a class="btn" href="#/season/${SEASONS[SEASONS.length - 1].year}" style="border-color:rgba(255,255,255,.3)">Explore ${SEASONS[SEASONS.length - 1].label}</a></div>
-    <div class="hstats">
+  <section class="mc-hero fade">
+    <div class="mc-head">
+      <div><div class="eyebrow">Marriott Center · Provo, Utah · 31 seasons</div><h1>Every game.<br>Every Cougar.</h1></div>
+      <div><p class="sub">${GAMES.length.toLocaleString()} games and ${PL.length} players, from Roger Reid to Kevin Young. Click into any game, any season, any player. Then go prove you're a real fan in the Arcade.</p>
+      <div class="row" style="margin-top:18px"><a class="btn gold" href="#/arcade/who">▶ Play Who's That Cougar?</a><a class="btn" href="#/season/${SEASONS[SEASONS.length - 1].year}">Explore ${SEASONS[SEASONS.length - 1].label}</a></div></div>
+    </div>
+    <div class="mc-court" id="mcCourt">${marriottCourt(SEASONS[SEASONS.length - 1])}</div>
+    <div class="mc-table">
       <div class="stat"><div class="v num"><span data-count="${ALLW}">0</span>–<span data-count="${ALLL}">0</span></div><div class="l">All-time record</div></div>
       <div class="stat"><div class="v num" data-count="${(ALLW / GAMES.length * 100).toFixed(1)}" data-dec="1" data-suf="%">0</div><div class="l">Win rate</div></div>
       <div class="stat"><div class="v num" data-count="${ncaa}">0</div><div class="l">NCAA Tournaments</div></div>
       <div class="stat"><div class="v num" data-count="${st.n}">0</div><div class="l">Longest win streak</div></div>
       <div class="stat"><div class="v num" data-count="${best.pts}">0</div><div class="l">Single-game record</div></div>
     </div>
+    <div class="mc-cap"><span>The floor as it looks today: maple, navy paint, the stretch Y at center court. Tap the Y to open ${SEASONS[SEASONS.length - 1].label}.</span><span>Home since Dec 3, 1971</span></div>
   </section>
 
   <section class="sec"><div class="sech"><div><div class="eyebrow">Program pulse</div><h2 style="margin-top:6px">31 years at a glance</h2><p>Win % by season, colored by head coach. Click any bar to open that season.</p></div>${coachLegend()}</div>
@@ -540,7 +689,7 @@ function pageHome() {
   </div></section>
 
   <section class="sec"><div class="sech"><div><div class="eyebrow">The Arcade</div><h2 style="margin-top:6px">Prove it</h2></div><a class="link" href="#/arcade">All games →</a></div>${arcadeTiles()}</section>`;
-  countUp(app); drawClassic();
+  countUp(app); drawClassic(); courtFx();
 }
 function drawClassic() {
   const pool = GAMES.filter(g => g.ot || (g.win && Math.abs(g.margin) <= 2) || g.us >= 100 || (g.win && g.type >= 3));
@@ -966,6 +1115,90 @@ const ROUTES = [
   [/^#\/compare(?:\/(\d+))?(?:\/(\d+))?$/, m => pageCompare(m[1], m[2]), 'compare'],
   [/^#\/arcade(?:\/(\w+))?$/, m => pageArcade(m[1]), 'arcade'],
 ];
+
+/* ---------- Marriott Center floor: generated maple + court ---------- */
+function makeMaple(opts) {
+  const o = Object.assign({w: 1200, h: 720, board: 8, scale: 2, seed: 11}, opts || {});
+  const c = document.createElement('canvas'); c.width = o.w * o.scale; c.height = o.h * o.scale;
+  const x = c.getContext('2d'); x.scale(o.scale, o.scale);
+  let s = o.seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const rows = Math.round(o.h / o.board), bh = o.h / rows, W = o.w;
+  x.fillStyle = '#D6B583'; x.fillRect(0, 0, W, o.h);
+  for (let i = 0; i < rows; i++) {
+    const y = i * bh, start = r() * W; let cur = start; const segs = [];
+    while (cur < start + W - 1) { let len = 110 + r() * 300; if (start + W - (cur + len) < 90) len = start + W - cur; segs.push([cur, len]); cur += len; }
+    for (const [sx, len] of segs) {
+      const t = r(), hue = 37 + (r() - .5) * 5, sat = 46 + (r() - .5) * 12, lit = 74 + (t - .5) * 7;
+      const grains = []; const n = 3 + (r() * 5 | 0);
+      for (let k = 0; k < n; k++) grains.push([y + r() * bh, (r() - .5) * bh * .9, (r() - .5) * bh * .9, .03 + r() * .06, .3 + r() * .7]);
+      const streak = r() < .22 ? [sx + r() * len, 18 + r() * 90, .06 + r() * .08] : null;
+      const pins = r() < .1 ? Array.from({length: 3 + (r() * 6 | 0)}, () => [sx + r() * len, y + r() * bh, .4 + r() * .8]) : [];
+      const sx0 = sx % W;
+      for (const off of [0, -W]) {
+        const X0 = sx0 + off; if (X0 > W || X0 + len < 0) continue;
+        x.save(); x.beginPath(); x.rect(X0, y, len, bh); x.clip();
+        x.fillStyle = 'hsl(' + hue + ',' + sat + '%,' + lit + '%)'; x.fillRect(X0, y, len, bh);
+        const g = x.createLinearGradient(0, y, 0, y + bh); g.addColorStop(0, 'rgba(255,246,228,.10)'); g.addColorStop(1, 'rgba(90,55,20,.06)'); x.fillStyle = g; x.fillRect(X0, y, len, bh);
+        for (const [gy, a, b, al, lw] of grains) { x.strokeStyle = 'rgba(122,78,34,' + al + ')'; x.lineWidth = lw; x.beginPath(); x.moveTo(X0, gy); x.bezierCurveTo(X0 + len * .33, gy + a, X0 + len * .66, gy + b, X0 + len, gy + (a - b) * .3); x.stroke(); }
+        if (streak) { x.save(); x.filter = 'blur(1.2px)'; x.fillStyle = 'rgba(96,66,40,' + streak[2] + ')'; x.beginPath(); x.ellipse(streak[0] - sx + X0, y + bh * .5, streak[1], bh * .22, 0, 0, 6.283); x.fill(); x.restore(); }
+        for (const [px, py, pr] of pins) { x.fillStyle = 'rgba(92,60,28,.28)'; x.beginPath(); x.arc(px - sx + X0, py, pr, 0, 6.283); x.fill(); }
+        x.fillStyle = 'rgba(84,52,22,.18)'; x.fillRect(X0, y, .8, bh);
+        x.restore();
+      }
+    }
+    x.fillStyle = 'rgba(84,52,22,.12)'; x.fillRect(0, y, W, .6);
+    x.fillStyle = 'rgba(255,246,226,.18)'; x.fillRect(0, y + .6, W, .6);
+  }
+  const id = x.getImageData(0, 0, c.width, c.height), d = id.data;
+  for (let p = 0; p < d.length; p += 4) { const v = (Math.random() - .5) * 7; d[p] += v; d[p + 1] += v; d[p + 2] += v; }
+  x.putImageData(id, 0, 0);
+  return c;
+}
+function initFloor() {
+  try {
+    const key = 'cv_maple_v2'; let url = null;
+    try { url = sessionStorage.getItem(key); } catch (e) {}
+    if (!url) { url = makeMaple().toDataURL('image/jpeg', .86); try { sessionStorage.setItem(key, url); } catch (e) {} }
+    document.documentElement.style.setProperty('--woodimg', 'url(' + url + ')');
+  } catch (e) { /* plain maple color fallback */ }
+}
+function marriottCourt(latest) {
+  // Units: 1 = 0.1 ft. Playing area 94 x 50 ft = 940 x 500. Navy baseline bands 6.4 ft, sideline bands 3 ft.
+  const L = 940, H = 500, cy = 250, BB = 64, SB = 30;
+  const mir = x => L - x;
+  const hashes = side => { const xs = [[70, 10], [110, 1.7], [140, 1.7], [170, 1.7]]; return xs.map(([a, w]) => { const xa = side ? mir(a) - w : a; return '<rect class="wf" x="' + xa + '" y="183.3" width="' + w + '" height="6.7"/><rect class="wf" x="' + xa + '" y="310" width="' + w + '" height="6.7"/>'; }).join(''); };
+  const end = side => {
+    const bx = side ? mir(52.5) : 52.5, fx = side ? mir(190) : 190, k = side ? 0 : 1, kx = side ? 750 : 0, lx = side ? mir(141) : 141;
+    return '<rect class="paint" x="' + kx + '" y="190" width="190" height="120"/>' +
+      '<path class="ln" d="M' + (side ? mir(40) : 40) + ' 210H' + bx + 'A40 40 0 0 ' + k + ' ' + bx + ' 290H' + (side ? mir(40) : 40) + '"/>' +
+      '<path class="ln" d="M' + fx + ' 190A60 60 0 0 ' + k + ' ' + fx + ' 310"/>' +
+      '<path class="ln" d="M' + (side ? L : 0) + ' 33.3H' + (side ? mir(98.4) : 98.4) + 'A221.5 221.5 0 0 ' + k + ' ' + (side ? mir(98.4) : 98.4) + ' 466.7H' + (side ? L : 0) + '"/>' +
+      hashes(side) +
+      '<g transform="translate(' + lx + ' 250)"><path class="ln" style="stroke-width:1.7" d="M-41 -21H41L35 -15V15L41 21H-41L-35 15V-15Z"/><text class="xii" x="0" y="1" text-anchor="middle" dominant-baseline="central" textLength="58" lengthAdjust="spacingAndGlyphs">XII</text></g>';
+  };
+  const Y = '<g transform="translate(410 213)"><rect class="wf" x="0" y="0" width="46" height="10"/><rect class="wf" x="74" y="0" width="46" height="10"/><polygon class="wf" points="7,8 40,8 60,29 60,50 47,50"/><polygon class="wf" points="113,8 80,8 60,29 60,50 73,50"/><rect class="wf" x="47" y="44" width="26" height="23"/><rect class="wf" x="32" y="65" width="56" height="10"/></g>';
+  const refl = Array.from({length: 8}, (_, i) => '<ellipse cx="' + (70 + i * 114) + '" cy="292" rx="9" ry="40" fill="#fff"/>').join('');
+  return '<svg viewBox="' + (-BB) + ' ' + (-SB) + ' ' + (L + 2 * BB) + ' ' + (H + 2 * SB) + '" role="img" aria-label="Top-down view of the Marriott Center court in Provo, Utah">' +
+    '<defs><filter id="mcBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
+    '<path class="paint" fill-rule="evenodd" d="M' + (-BB) + ' ' + (-SB) + 'H' + (L + BB) + 'V' + (H + SB) + 'H' + (-BB) + 'Z M0 0V' + H + 'H' + L + 'V0Z"/>' +
+    '<text class="bl" transform="translate(' + (-BB / 2) + ' 250) rotate(-90)" text-anchor="middle" dominant-baseline="central">BRIGHAM YOUNG</text>' +
+    '<text class="bl" transform="translate(' + (L + BB / 2) + ' 250) rotate(90)" text-anchor="middle" dominant-baseline="central">BRIGHAM YOUNG</text>' +
+    '<line class="ln" x1="280" y1="' + H + '" x2="280" y2="' + (H + SB) + '"/><line class="ln" x1="660" y1="' + H + '" x2="660" y2="' + (H + SB) + '"/>' +
+    end(0) + end(1) +
+    '<line class="ln" x1="470" y1="0" x2="470" y2="186"/><line class="ln" x1="470" y1="314" x2="470" y2="500"/>' +
+    '<g transform="translate(318 62)"><text class="mw" text-anchor="middle">Marriott</text><text class="mw2" y="11" text-anchor="middle">CENTER</text></g>' +
+    '<g transform="translate(622 452)"><text class="mw" text-anchor="middle">Marriott</text><text class="mw2" y="11" text-anchor="middle">CENTER</text></g>' +
+    '<a class="center" href="#/season/' + latest.year + '"><title>Explore ' + latest.label + '</title><ellipse cx="470" cy="250" rx="92" ry="62" fill="#FBFAF6" opacity=".96"/><ellipse class="paint" cx="470" cy="250" rx="88" ry="58" style="opacity:1"/>' + Y + '</a>' +
+    '<g class="refl" filter="url(#mcBlur)">' + refl + '</g>' +
+    '</svg><div class="mc-glare"></div>';
+}
+function courtFx() {
+  const el = $('#mcCourt'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const refl = el.querySelector('.refl');
+  el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height; el.style.setProperty('--mx', (px * 100) + '%'); el.style.setProperty('--my', (py * 100) + '%'); if (refl) refl.style.transform = 'translate(' + ((.5 - px) * 24) + 'px,' + ((.5 - py) * 10) + 'px)'; });
+  el.addEventListener('pointerleave', () => { if (refl) refl.style.transform = ''; });
+}
+
 function route() {
   const h = location.hash || '#/';
   $$('.ov').forEach(o => o.remove()); tip.style.opacity = 0;
@@ -974,7 +1207,7 @@ function route() {
 }
 document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('.ov')) return; const m = location.hash.match(/^#\/season\/(\d{4})/); if (!m) return; const i = SEASONS.findIndex(s => s.year === +m[1]); if (e.key === 'ArrowLeft' && SEASONS[i - 1]) location.hash = '#/season/' + SEASONS[i - 1].year; if (e.key === 'ArrowRight' && SEASONS[i + 1]) location.hash = '#/season/' + SEASONS[i + 1].year; });
 addEventListener('hashchange', route);
-drawXP(); route();
+initFloor(); drawXP(); route();
 </script>
 </body>
 </html>
